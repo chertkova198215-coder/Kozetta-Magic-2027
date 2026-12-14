@@ -40,12 +40,64 @@ footer{margin-top:22px;color:#dce8ff}
 <footer>Нехай 2027 рік буде щедрим на дива, радість і здійснення мрій! ✨</footer>
 </main>
 <script>
-const predictions = ["Козетта бачить: у 2027 році на тебе чекає приємна несподіванка, і навіть понеділок не зможе її зіпсувати!", "Зірки шепочуть, що відпустка стане ближчою, а робочі чати — тихішими. Принаймні іноді!", "Твоя доброта повернеться до тебе сторицею. А ще хтось обов’язково пригостить тебе чимось смачненьким.", "У новому році ти відкриєш у собі талант, про який навіть не здогадувалася. Козетта вже підозрює, який саме!", "На тебе чекає рік маленьких перемог, великих приводів для усмішки та мінімуму термінових повідомлень після роботи.", "Магічна куля обіцяє: гроші любитимуть тебе, удача переслідуватиме, а зарплата приємно дивуватиме!", "Одна мрія вже стоїть у черзі на здійснення. Козетта особисто простежить, щоб її не обійшли!", "У 2027 році ти частіше чутимеш «дякую», «ти неймовірна» і «сьогодні можна раніше»!", "На тебе чекає подорож. Можливо, далека. А можливо — до холодильника під час перерви. Але щаслива!", "Твоя енергія буде настільки потужною, що навіть принтер почне працювати з першого разу!", "Козетта передбачає нові знайомства, теплі зустрічі й одну дуже веселу історію, яку згадуватимуть цілий рік.", "Усі складні питання матимуть прості відповіді. А якщо ні — кава допоможе знайти правильне рішення.", "У новому році ти навчишся казати «ні» зайвим справам і «так» приємним пригодам.", "Тебе чекає подарунок від долі. Не шукай його в шафі — він сам тебе знайде!", "Зірки радять не відкладати життя на потім: танцюй, мрій, подорожуй і купуй ту саму красиву річ!", "У 2027 році твій календар частіше заповнюватиметься приємними подіями, ніж нарадами.", "Козетта бачить блискучу ідею, яка принесе тобі визнання. Не забудь зробити вигляд, що все так і планувалося!", "На тебе чекає фінансове потепління. А там, дивись, і море стане ближчим.", "Твоє почуття гумору врятує не одну ситуацію. Особливо ту, де хтось знову забуде пароль.", "У новому році буде більше приводів святкувати. І Козетта наполегливо рекомендує не пропускати жодного!", "Ти отримаєш новину, після якої захочеться сказати: «Ну нарешті! Я цього заслужила!»", "Магічна куля показує: твій авторитет зросте, а кількість людей, які просять допомоги, — теж. Але ти впораєшся!", "У 2027 році на тебе чекає день, коли все складеться ідеально. Навіть Wi-Fi не підведе!", "Козетта радить берегти сили для найважливішого: радості, близьких людей і власних мрій.", "Твоя мрія вже пакує валізи, щоб приїхати до тебе. Залишилося лише відчинити двері!", "Незабаром хтось скаже тобі комплімент, який ти запам’ятаєш надовго. І це буде чиста правда!", "У новому році ти знайдеш час для себе — і це буде найкраща інвестиція року.", "Зірки обіцяють: творчість битиме ключем, натхнення не братиме відпустку, а ідеї з’являтимуться вчасно.", "Тебе чекає приємний бонус. Козетта не знає, чи це премія, чи торт, але обидва варіанти чудові!", "2027 рік подарує тобі сміливість почати те, про що давно думала. У тебе все вийде!", "На роботі тебе цінуватимуть, удома любитимуть, а у вихідні ніхто не питатиме: «Ти на хвилинку?»", "Козетта бачить багато світла, щирих обіймів і людей, поруч із якими можна бути собою.", "Ти станеш майстринею вдалих рішень. Навіть чай не встигне охолонути, як усе буде вирішено!", "У новому році на тебе чекає маленьке диво. Не проходь повз — воно може бути замасковане під звичайний день.", "Зірки радять частіше відпочивати без почуття провини. Навіть магічній кулі потрібна перерва!", "Твоя наполегливість приведе до результату. А Козетта вже готує фанфари для твого тріумфу!", "У 2027 році ти матимеш більше часу на те, що любиш. І значно менше — на те, що «треба терміново».", "На тебе чекає рік приємних збігів. Будь уважна: удача може постукати навіть у найнесподіваніший момент.", "Козетта передбачає: ти ще не раз здивуєш усіх своєю мудрістю, красою, витримкою і вмінням знаходити вихід.", "Нехай у 2027 році здійсниться те, про що ти поки що навіть боїшся голосно попросити!"];
-const $=id=>document.getElementById(id);let current="",previous=-1;
-function reveal(){const name=$("person").value.trim();if(!name){$("person").focus();$("person").placeholder="Спочатку введи своє ім’я ✨";return}
-let i;do{i=Math.floor(Math.random()*predictions.length)}while(i===previous&&predictions.length>1);previous=i;current=predictions[i];
-$("greeting").textContent=name+", Козетта має для тебе послання!";$("prediction").textContent=current;$("result").style.display="block";$("result").scrollIntoView({behavior:"smooth",block:"nearest"});}
-$("reveal").addEventListener("click",reveal);$("again").addEventListener("click",reveal);$("person").addEventListener("keydown",e=>{if(e.key==="Enter")reveal()});
+const SUPABASE_URL = "https://vdoirxtvlgrqeiouabsk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_1UU1OiMdLPc5ZTrB4lByYQ_Fcb2J8pJ";
+
+const $ = id => document.getElementById(id);
+let current = "";
+
+async function reveal() {
+  const name = $("person").value.trim();
+
+  if (!name) {
+    $("person").focus();
+    return;
+  }
+
+  $("reveal").disabled = true;
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/rpc/claim_prediction`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({ p_name: name })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(JSON.stringify(data));
+
+    if (!data.length || !data[0].prediction_text) {
+      alert("Передбачення закінчилися!");
+      return;
+    }
+
+    current = data[0].prediction_text;
+    $("greeting").textContent = name + ", Козетта має для тебе послання!";
+    $("prediction").textContent = current;
+    $("result").style.display = "block";
+    $("result").scrollIntoView({ behavior: "smooth" });
+
+  } catch (error) {
+    alert("Помилка підключення. Перевір налаштування.");
+    console.error(error);
+  } finally {
+    $("reveal").disabled = false;
+  }
+}
+
+$("reveal").addEventListener("click", reveal);
+$("again").addEventListener("click", reveal);
+$("person").addEventListener("keydown", e => {
+  if (e.key === "Enter") reveal();
+}););
 $("save").addEventListener("click",()=>{const c=document.createElement("canvas");c.width=1200;c.height=800;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,1200,800);g.addColorStop(0,"#10275b");g.addColorStop(1,"#071333");x.fillStyle=g;x.fillRect(0,0,1200,800);
 for(let i=0;i<120;i++){x.fillStyle=i%3===0?"#ffd875":"#fff";x.globalAlpha=.6;x.beginPath();x.arc(Math.random()*1200,Math.random()*800,Math.random()*2+1,0,Math.PI*2);x.fill()}x.globalAlpha=1;x.strokeStyle="#e8bd61";x.lineWidth=8;x.strokeRect(28,28,1144,744);x.textAlign="center";x.fillStyle="#ffd875";x.font="bold 48px Georgia";x.fillText("КОЗЕТТА • МАГІЯ ПЕРЕДБАЧЕНЬ",600,125);x.fillStyle="#fff4dc";x.font="36px Georgia";x.fillText($("greeting").textContent,600,250);x.fillStyle="#fff0c5";x.font="32px Georgia";
 const words=current.split(" ");let lines=[],line="";for(const w of words){const t=line?line+" "+w:w;if(x.measureText(t).width>1000){lines.push(line);line=w}else line=t}if(line)lines.push(line);lines.forEach((l,i)=>x.fillText(l,600,370+i*58));x.fillStyle="#ffd875";x.font="italic 28px Georgia";x.fillText("Щасливого 2027 року! ✨",600,700);
