@@ -97,7 +97,7 @@ $("reveal").addEventListener("click", reveal);
 $("again").addEventListener("click", reveal);
 $("person").addEventListener("keydown", e => {
   if (e.key === "Enter") reveal();
-}););
+});
 $("save").addEventListener("click",()=>{const c=document.createElement("canvas");c.width=1200;c.height=800;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,1200,800);g.addColorStop(0,"#10275b");g.addColorStop(1,"#071333");x.fillStyle=g;x.fillRect(0,0,1200,800);
 for(let i=0;i<120;i++){x.fillStyle=i%3===0?"#ffd875":"#fff";x.globalAlpha=.6;x.beginPath();x.arc(Math.random()*1200,Math.random()*800,Math.random()*2+1,0,Math.PI*2);x.fill()}x.globalAlpha=1;x.strokeStyle="#e8bd61";x.lineWidth=8;x.strokeRect(28,28,1144,744);x.textAlign="center";x.fillStyle="#ffd875";x.font="bold 48px Georgia";x.fillText("КОЗЕТТА • МАГІЯ ПЕРЕДБАЧЕНЬ",600,125);x.fillStyle="#fff4dc";x.font="36px Georgia";x.fillText($("greeting").textContent,600,250);x.fillStyle="#fff0c5";x.font="32px Georgia";
 const words=current.split(" ");let lines=[],line="";for(const w of words){const t=line?line+" "+w:w;if(x.measureText(t).width>1000){lines.push(line);line=w}else line=t}if(line)lines.push(line);lines.forEach((l,i)=>x.fillText(l,600,370+i*58));x.fillStyle="#ffd875";x.font="italic 28px Georgia";x.fillText("Щасливого 2027 року! ✨",600,700);
